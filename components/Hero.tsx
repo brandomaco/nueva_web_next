@@ -1,92 +1,52 @@
-"use client";
-
-import Image from "next/image";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import Visual from "./Visual";
+import { PHOTOS } from "@/lib/photos";
 
 const STATS = [
-  { value: "6+", label: "años transformando organizaciones" },
-  { value: "15+", label: "certificaciones internacionales" },
-  { value: "1M+", label: "profesionales impactados vía Certiprof" },
-  { value: "3", label: "países: Perú · Ecuador · Colombia" },
+  { value: 6, suffix: "+", label: "años de experiencia" },
+  { value: 15, suffix: "+", label: "organizaciones confían en nosotros" },
+  { value: 7, suffix: "", label: "países con presencia" },
 ];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-ink pb-0 pt-32 text-white md:pt-40">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-indigo/40 blur-[140px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[480px] w-[480px] rounded-full bg-mint/20 blur-[140px]" />
-      </div>
+    <section id="top" className="bg-white pb-8 pt-24 md:pb-10 md:pt-32">
+      <div className="container-lab grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-6">
+          <p className="enter text-xs font-bold uppercase tracking-[0.22em] text-indigo">Practica el cambio</p>
+          <h1 className="enter mt-4 text-balance font-display text-[2.1rem] md:mt-5 font-semibold leading-[1.1] tracking-tightest text-ink [animation-delay:60ms] md:text-[2.75rem] xl:text-[2.85rem]">
+            Los líderes no cambian escuchando. Cambian <span className="text-indigo">practicando</span>.
+          </h1>
+          <p className="enter mt-4 max-w-xl text-base leading-relaxed md:mt-6 md:text-lg text-ink/70 [animation-delay:120ms]">
+            Entrenamiento y consultoría en agilidad, liderazgo e IA, para empresas y profesionales.
+          </p>
+          <div className="enter mt-6 flex flex-col gap-3 md:mt-8 [animation-delay:180ms] sm:flex-row">
+            <Link href="/empresas" className="btn-primary justify-center">Soy una empresa</Link>
+            <Link href="/profesionales" className="btn-ghost justify-center">Soy un profesional</Link>
+          </div>
+          <p className="enter mt-5 text-sm text-ink/65 [animation-delay:220ms]">
+            ¿No sabes por dónde empezar?{" "}
+            <a href="#diagnostico" className="font-semibold text-indigo underline underline-offset-4">Haz el Diagnóstico NEXT</a>
+          </p>
 
-      <div className="container-lab relative">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-3"
-        >
-          <span className="h-[6px] w-[6px] rounded-full bg-mint" />
-          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-white/60">
-            Training &amp; Consultancy
-          </span>
-        </motion.div>
-
-        <div className="mt-10 grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-balance font-display text-[2.75rem] font-light leading-[1.05] tracking-tightest md:text-[4.2rem] lg:text-[4.6rem]"
-          >
-            Inspiramos mentes.
-            <br />
-            Potenciamos equipos.
-            <br />
-            <span className="italic text-mint">Transformamos</span> organizaciones.
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between gap-8 lg:pt-3"
-          >
-            <p className="max-w-md text-lg font-light leading-relaxed text-white/75">
-              Somos una firma peruana de formación y consultoría con más de seis años
-              diseñando experiencias vivenciales que empoderan a personas, equipos y
-              organizaciones a liderar el cambio con propósito, de forma ágil.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <a href="#servicios" className="btn-light">
-                Explorar servicios
-              </a>
-              <a href="#contacto" className="btn-ghost border-white/25 text-white hover:border-white">
-                Agenda una llamada
-              </a>
-            </div>
-          </motion.div>
+          <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-ink/10 pt-5 md:mt-10 md:pt-7">
+            {STATS.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end gap-2">
+                <dt className="max-w-[18ch] text-xs text-ink/70 sm:uppercase sm:tracking-[0.08em]">{s.label}</dt>
+                <dd className="font-display text-3xl font-semibold tabular-nums text-ink md:text-4xl">
+                  <span className="sr-only">{s.value}{s.suffix}</span>
+                  <span aria-hidden="true">
+                    <span className="count-up" style={{ "--n": s.value } as CSSProperties} />
+                    {s.suffix}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.6 }}
-          className="mt-24 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-white/10 py-10 md:grid-cols-4 lg:mt-28"
-        >
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <div className="font-display text-4xl font-light text-mint md:text-5xl">
-                {s.value}
-              </div>
-              <div className="mt-2 max-w-[16ch] text-xs uppercase tracking-[0.1em] text-white/55">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
+        <Visual photo={PHOTOS.inicio} className="aspect-[3/2] self-center lg:col-span-6" />
       </div>
-
-      <div className="relative mt-6 h-[1px] w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
     </section>
   );
 }

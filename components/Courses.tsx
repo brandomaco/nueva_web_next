@@ -1,106 +1,84 @@
+import Image from "next/image";
+import Link from "next/link";
 import { Reveal, RevealItem, RevealStagger } from "./Reveal";
+import UpcomingCertifications from "./UpcomingCertifications";
+import XMark from "./XMark";
+import { COURSES, isPast, type Course } from "@/lib/content";
 
-const COURSES = [
-  {
-    n: "01",
-    title: "Management 3.0 Foundation",
-    modality: "Workshop Online",
-    dates: "Del 13 al 24 de octubre, 2026",
-    schedule: "7pm a 10pm (Perú · Ecuador · Colombia)",
-    duration: "18 horas online en vivo · Lunes / miércoles / viernes",
-  },
-  {
-    n: "02",
-    title: "Agile Team Leadership",
-    modality: "Workshop Online",
-    dates: "Del 2 al 13 de noviembre, 2026",
-    schedule: "7pm a 10pm (Perú · Ecuador · Colombia)",
-    duration: "9 horas online en vivo · Lunes / miércoles / viernes",
-  },
-  {
-    n: "03",
-    title: "Agile People Leadership",
-    modality: "Workshop Online",
-    dates: "Del 30 de noviembre al 11 de diciembre, 2026",
-    schedule: "7pm a 10pm (Perú · Ecuador · Colombia)",
-    duration: "9 horas online en vivo · Lunes / miércoles / viernes",
-  },
-  {
-    n: "04",
-    title: "Agile Change Leadership",
-    modality: "Workshop Online",
-    dates: "Del 11 al 22 de enero, 2027",
-    schedule: "7pm a 10pm (Perú · Ecuador · Colombia)",
-    duration: "9 horas online en vivo · Lunes / miércoles / viernes",
-  },
-  {
-    n: "05",
-    title: "Liderazgo Ágil con IA",
-    modality: "Taller Online",
-    dates: "29 de enero, 2027",
-    schedule: "8pm a 9:30pm (Perú · Ecuador · Colombia)",
-    duration: "1.5 horas online en vivo",
-  },
-  {
-    n: "06",
-    title: "Agile Co-Creation Leadership",
-    modality: "Workshop Online",
-    dates: "Del 15 al 26 de febrero, 2027",
-    schedule: "7pm a 10pm (Perú · Ecuador · Colombia)",
-    duration: "9 horas online en vivo · Lunes / miércoles / viernes",
-  },
-];
+function Mark({ course, className }: { course: Course; className: string }) {
+  return course.badge ? (
+    <Image src={`/images/partners/${course.badge}.png`} alt="Insignia oficial de Management 3.0" width={300} height={270} className={`h-auto flex-shrink-0 ${className}`} />
+  ) : (
+    <span role="img" aria-label="Next Idea Lab" className={`flex aspect-square flex-shrink-0 items-center justify-center rounded-2xl bg-indigo ${className}`}>
+      <XMark className="h-3/5 w-3/5 text-white" right="#00FFD9" />
+    </span>
+  );
+}
 
-export default function Courses() {
+const when = (c: Course) => (isPast(c) ? "Nueva fecha por confirmar" : c.dates);
+
+export default function Courses({ limit, page = false }: { limit?: number; page?: boolean }) {
+  // Primero los que están por venir
+  const list = [...COURSES].sort((a, b) => Number(isPast(a)) - Number(isPast(b)) || a.endDate.localeCompare(b.endDate)).slice(0, limit);
+
   return (
-    <section id="cursos" className="bg-paper py-28 md:py-36">
+    <section id="cursos" className="scroll-mt-20 bg-white py-12 md:py-20">
       <div className="container-lab">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <Reveal>
-            <span className="section-label">Próximos workshops oficiales</span>
-            <h2 className="mt-6 max-w-xl text-balance font-display text-3xl font-light leading-tight text-ink md:text-4xl">
-              Next Idea Lab. Training &amp; Consultancy
+        <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          {page ? (
+            <h2 className="flex flex-wrap items-center gap-x-4 gap-y-3 font-display text-2xl font-semibold text-ink md:text-3xl">
+              Certificaciones Management 3.0
+              <Image src="/images/partners/management30.png" alt="Management 3.0" width={193} height={158} className="h-14 w-auto" />
             </h2>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="max-w-sm text-sm leading-relaxed text-ink/60">
-              Cupos limitados por cohorte para garantizar una experiencia
-              vivencial y cercana con cada participante.
-            </p>
-          </Reveal>
-        </div>
-
-        <RevealStagger className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {COURSES.map((c) => (
-            <RevealItem
-              key={c.n}
-              className="card-hover flex flex-col justify-between rounded-sm border border-ink/10 bg-white p-8"
-            >
+          ) : (
+            <>
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm text-indigo">{c.n}</span>
-                  <span className="rounded-full border border-ink/15 px-3 py-1 text-[11px] uppercase tracking-[0.08em] text-ink/50">
-                    {c.modality}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-xl font-normal text-ink md:text-[1.4rem]">
-                  {c.title}
-                </h3>
-                <div className="mt-4 flex flex-col gap-1.5 text-sm text-ink/60">
-                  <span>{c.dates}</span>
-                  <span>{c.schedule}</span>
-                  <span className="text-ink/40">{c.duration}</span>
-                </div>
+                <span className="section-label">Próximas fechas</span>
+                <h2 className="mt-5 max-w-xl text-balance font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">Practica en vivo, en línea y con casos reales.</h2>
               </div>
-              <a
-                href="#contacto"
-                className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-ink underline decoration-mint decoration-2 underline-offset-4 transition-all hover:gap-3"
-              >
-                Reservar cupo
-              </a>
-            </RevealItem>
-          ))}
-        </RevealStagger>
+              <Link href="/cursos" className="btn-ghost self-start md:self-auto">Ver todas las certificaciones</Link>
+            </>
+          )}
+        </Reveal>
+
+        {page ? (
+          <RevealStagger className="mt-8 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {list.map((c) => (
+              <RevealItem key={c.slug} className="h-full">
+                <Link href={`/cursos/${c.slug}`} className="card-hover group grid h-full grid-cols-[4.5rem_1fr] content-center items-center gap-x-4 rounded-xl border border-ink/10 bg-paper p-4 hover:border-indigo md:flex md:flex-col md:items-stretch md:p-8">
+                  <div className="row-span-3 md:flex md:h-24 md:items-start md:justify-between md:gap-3">
+                    <span className="hidden whitespace-nowrap rounded-full border border-ink/15 px-3 py-1 text-xs uppercase tracking-[0.06em] text-ink/70 md:inline">{c.modality}</span>
+                    <Mark course={c} className={c.badge ? "w-[4.5rem] md:-mr-2 md:-mt-3 md:w-28" : "w-16 md:w-20"} />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold leading-snug text-ink md:mt-3 md:text-[1.4rem]">{c.title}</h3>
+                  <p className="mt-3 hidden flex-1 text-sm leading-relaxed text-ink/70 md:block">{c.summary}</p>
+                  <p className="mt-1 text-sm text-ink/70 md:mt-6 md:border-t md:border-ink/10 md:pt-4 md:font-semibold md:text-ink">{when(c)}</p>
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-indigo md:mt-4">
+                    Ver certificación
+                    <span aria-hidden="true" className="transition-transform duration-150 ease-out-strong group-hover:translate-x-1">→</span>
+                  </span>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealStagger>
+        ) : (
+          <RevealStagger className="mt-8 grid gap-3 lg:grid-cols-3">
+            {list.map((c) => (
+              <RevealItem key={c.slug} className="h-full">
+                <Link href={`/cursos/${c.slug}`} className="card-hover group flex h-full items-center gap-4 rounded-xl border border-ink/10 bg-paper p-4 hover:border-indigo">
+                  <Mark course={c} className="w-16" />
+                  <span className="flex-1">
+                    <span className="block font-display text-base font-semibold leading-snug text-ink">{c.title}</span>
+                    <span className="mt-1 block text-sm text-ink/70">{when(c)}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-indigo transition-transform duration-150 ease-out-strong group-hover:translate-x-1">→</span>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealStagger>
+        )}
+
+        {page && <UpcomingCertifications />}
       </div>
     </section>
   );

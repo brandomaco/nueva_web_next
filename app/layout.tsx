@@ -1,40 +1,64 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import localFont from "next/font/local";
+import MotionProvider from "@/components/MotionProvider";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import MobileCta from "@/components/MobileCta";
+import Analytics from "@/components/Analytics";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const display = Fraunces({
-  subsets: ["latin"],
+const display = localFont({
+  src: "./fonts/Sora-latin.woff2",
+  weight: "400 700",
   variable: "--font-display",
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const sans = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "./fonts/Inter-latin.woff2",
+  weight: "300 700",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
+
+const description = "El laboratorio donde los líderes practican el cambio: entrenamiento y consultoría en agilidad, liderazgo e IA para empresas y profesionales.";
 
 export const metadata: Metadata = {
-  title: "Next Idea Lab | Training & Consultancy",
-  description:
-    "Inspiramos mentes, potenciamos equipos y transformamos organizaciones. Consultoría y formación en agilidad, liderazgo y cultura organizacional.",
-  icons: {
-    icon: "/images/logo-icon.png",
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: "Next Idea Lab | Practica el cambio: agilidad, liderazgo e IA", template: "%s | Next Idea Lab" },
+  description,
+  openGraph: { type: "website", locale: "es_PE", siteName: SITE.name, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE.name,
+  url: SITE.url,
+  email: SITE.email,
+  slogan: "Practica el cambio",
+  logo: `${SITE.url}/images/logo.svg`,
+  sameAs: [SITE.instagram, SITE.linkedin],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" data-scroll-behavior="smooth">
       <body className={`${display.variable} ${sans.variable} font-sans antialiased`}>
-        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink">
+          Saltar al contenido
+        </a>
+        <MotionProvider>
+          <Navbar />
+          <main id="contenido" className="overflow-x-clip">{children}</main>
+          <Footer />
+          <WhatsAppButton />
+          <MobileCta />
+        </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

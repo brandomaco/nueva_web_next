@@ -6,7 +6,7 @@ import { ReactNode } from "react";
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 16,
   className = "",
   once = true,
 }: {
@@ -21,8 +21,8 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, amount: 0.2 }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once, amount: "some", margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.6, delay, ease: [0.23, 1, 0.32, 1] }}
     >
       {children}
     </motion.div>
@@ -32,7 +32,7 @@ export function Reveal({
 export function RevealStagger({
   children,
   className = "",
-  stagger = 0.1,
+  stagger = 0.06,
 }: {
   children: ReactNode;
   className?: string;
@@ -43,7 +43,7 @@ export function RevealStagger({
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -40px 0px" }}
       variants={{
         hidden: {},
         show: {
@@ -59,7 +59,7 @@ export function RevealStagger({
 export function RevealItem({
   children,
   className = "",
-  y = 24,
+  y = 14,
 }: {
   children: ReactNode;
   className?: string;
@@ -73,7 +73,7 @@ export function RevealItem({
         show: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] },
         },
       }}
     >

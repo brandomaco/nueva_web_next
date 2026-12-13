@@ -1,77 +1,50 @@
 import Image from "next/image";
-import { Reveal, RevealItem, RevealStagger } from "./Reveal";
+import { Reveal } from "./Reveal";
+import LogoMarquee, { type Logo } from "./LogoMarquee";
 
-const CLIENTS = [
-  "oben-group",
-  "banco-cuscatlan",
-  "unifin",
-  "follow-up",
-  "intelego",
-  "afz",
-  "path",
-  "qds",
-  "bbva",
-  "cide-pucp",
-  "cientifica",
-  "axtel",
-  "utec",
-  "steplix",
-  "atlantic-city",
-  "tecsup",
+// [archivo, nombre, tamaño del archivo, zona con el dibujo: x, y, ancho, alto]
+// La zona permite recortar el margen en blanco y que todos se vean de un tamaño parecido.
+const CLIENTS: Logo[] = [
+  ["oben-group", "Oben Group", [800, 367], [55, 94, 697, 191]],
+  ["banco-cuscatlan", "Banco Cuscatlán", [800, 297], [63, 92, 674, 113]],
+  ["unifin", "Unifin", [214, 150], [3, 3, 208, 144]],
+  ["follow-up", "Follow Up", [600, 191], [29, 25, 541, 141]],
+  ["intelego", "Intelego", [300, 94], [0, 0, 300, 94]],
+  ["afz", "AFZ", [224, 224], [25, 64, 191, 88]],
+  ["path", "PATH", [200, 200], [43, 31, 115, 133]],
+  ["qds", "QDS", [200, 200], [5, 73, 190, 52]],
+  ["bbva", "BBVA", [800, 450], [115, 139, 570, 172]],
+  ["cide-pucp", "CIDE PUCP", [746, 393], [32, 51, 685, 294]],
+  ["cientifica", "Universidad Científica del Sur", [566, 132], [8, 11, 550, 109]],
+  ["axtel", "Axtel", [200, 200], [15, 70, 166, 60]],
+  ["utec", "UTEC", [800, 378], [0, 0, 800, 378]],
+  ["steplix", "Steplix", [800, 200], [10, 1, 777, 198]],
+  ["atlantic-city", "Atlantic City", [798, 168], [37, 25, 724, 118]],
+  ["tecsup", "Tecsup", [800, 800], [56, 258, 688, 284]],
 ];
 
 const COUNTRIES = [
-  { flag: "flag-peru", name: "Perú" },
-  { flag: "flag-el-salvador", name: "El Salvador" },
-  { flag: "flag-ecuador", name: "Ecuador" },
-  { flag: "flag-mexico", name: "México" },
-  { flag: "flag-costa-rica", name: "Costa Rica" },
-  { flag: "flag-chile", name: "Chile" },
-  { flag: "flag-argentina", name: "Argentina" },
+  ["flag-peru", "Perú"], ["flag-el-salvador", "El Salvador"], ["flag-ecuador", "Ecuador"], ["flag-mexico", "México"],
+  ["flag-costa-rica", "Costa Rica"], ["flag-chile", "Chile"], ["flag-argentina", "Argentina"],
 ];
 
 export default function Clients() {
   return (
-    <section className="bg-white py-28 md:py-36">
+    <section aria-labelledby="clientes" className="bg-white py-8 md:py-10">
       <div className="container-lab">
-        <Reveal>
-          <span className="section-label">Algunos de nuestros clientes</span>
-          <h2 className="mt-6 max-w-xl text-balance font-display text-3xl font-light leading-tight text-ink md:text-4xl">
-            Ellos confiaron en nuestra experiencia y compromiso.
-          </h2>
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <h2 id="clientes" className="section-label">Confían en nosotros</h2>
+          <ul className="flex flex-wrap gap-2" aria-label="Países con presencia">
+            {COUNTRIES.map(([file, name]) => (
+              <li key={file} title={name} className="h-7 w-7 overflow-hidden rounded-full border border-ink/10">
+                <Image src={`/images/clients/${file}.png`} alt={name} width={64} height={64} className="h-full w-full object-cover" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Reveal className="mt-7">
+          <LogoMarquee rows={[CLIENTS.slice(0, 8), CLIENTS.slice(8)]} />
         </Reveal>
-
-        <Reveal delay={0.15} className="mt-8 flex flex-wrap items-center gap-3">
-          {COUNTRIES.map((c) => (
-            <span
-              key={c.flag}
-              title={c.name}
-              className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-ink/10"
-            >
-              <Image src={`/images/clients/${c.flag}.png`} alt={c.name} width={64} height={64} className="h-full w-full object-cover" />
-            </span>
-          ))}
-          <span className="ml-1 text-xs uppercase tracking-[0.1em] text-ink/40">
-            Presencia regional
-          </span>
-        </Reveal>
-
-        <RevealStagger className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-ink/10 bg-ink/10 sm:grid-cols-4">
-          {CLIENTS.map((c) => (
-            <RevealItem
-              key={c}
-              className="group flex h-28 items-center justify-center bg-white p-6 transition-colors hover:bg-paper md:h-32"
-            >
-              <Image
-                src={`/images/clients/${c}.png`}
-                alt={c}
-                width={160}
-                height={80}
-                className="max-h-12 w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100 md:max-h-14"
-              />
-            </RevealItem>
-          ))}
-        </RevealStagger>
       </div>
     </section>
   );

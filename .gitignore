@@ -24,3 +24,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documentos internos y herramientas (el repositorio es público)
+/marca/
+/.claude/
+/.impeccable/
+/skills-lock.json
