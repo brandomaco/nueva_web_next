@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import MotionProvider from "@/components/MotionProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -59,6 +60,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <MobileCta />
         </MotionProvider>
         <Analytics />
+        {/* Cloudflare Web Analytics: cuenta visitas sin cookies, por eso no pide consentimiento. El token es público. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "4cedd2e51aa94c6392b5ef8dd16257a1"}'
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

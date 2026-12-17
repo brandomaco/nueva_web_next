@@ -15,7 +15,8 @@ const SECTIONS = [
   ["Para qué los usamos", "Para responder tu solicitud, preparar y enviarte una propuesta y hacer seguimiento sobre ella. No vendemos tus datos."],
   ["Con quién se comparten", "Con los proveedores tecnológicos que necesitamos para recibir y gestionar solicitudes y correos, que solo los tratan para ese fin. El formulario llega a nuestro correo mediante los servicios de Google (Google Workspace y Apps Script)."],
   ["Cuánto tiempo los conservamos", "El necesario para atender tu solicitud y la relación comercial que surja de ella, o hasta que pidas su eliminación."],
-  ["Cookies de medición", "Si la web usa herramientas de medición o publicidad, solo se activan cuando las aceptas en el aviso de cookies."],
+  ["Estadísticas de visitas", "Usamos Cloudflare Web Analytics para saber cuántas visitas recibe la web y qué páginas se ven. No usa cookies ni identifica a las personas."],
+  ["Cookies de medición","Si la web usa herramientas de medición o publicidad, solo se activan cuando las aceptas en el aviso de cookies."],
   ["Tus derechos", `Puedes pedir acceso, rectificación, cancelación u oposición sobre tus datos escribiendo a ${SITE.email}.`],
 ];
 
