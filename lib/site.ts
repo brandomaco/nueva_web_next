@@ -10,6 +10,9 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/company/nextidealabpe",
 };
 
+/** Texto que aparece escrito al abrir el chat desde la web; la persona lo completa antes de enviarlo. */
+export const WHATSAPP_MENSAJE = "Hola, visité su web, quiero mayor información sobre ";
+
 export function whatsappLink(text: string) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 }

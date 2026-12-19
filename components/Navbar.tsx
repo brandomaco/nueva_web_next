@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MouseEvent, useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { SITE, whatsappLink } from "@/lib/site";
+import { SITE, whatsappLink, WHATSAPP_MENSAJE } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppButton";
 
 const LINKS = [
@@ -86,7 +86,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1 lg:hidden">
           {SITE.whatsapp && (
-            <a href={whatsappLink("Hola, quiero solicitar una propuesta.")} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" className="flex h-11 w-11 items-center justify-center transition-transform duration-150 ease-out-strong active:scale-90">
+            <a href={whatsappLink(WHATSAPP_MENSAJE)} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" className="flex h-11 w-11 items-center justify-center transition-transform duration-150 ease-out-strong active:scale-90">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white [&>svg]:h-5 [&>svg]:w-5">
                 <WhatsAppIcon />
               </span>

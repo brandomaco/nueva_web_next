@@ -1,4 +1,4 @@
-import { SITE, whatsappLink } from "@/lib/site";
+import { SITE, whatsappLink, WHATSAPP_MENSAJE } from "@/lib/site";
 
 export function WhatsAppIcon() {
   return (
@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
   if (!SITE.whatsapp) return null;
   return (
     <a
-      href={whatsappLink("Hola, quiero solicitar una propuesta.")}
+      href={whatsappLink(WHATSAPP_MENSAJE)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribir por WhatsApp"

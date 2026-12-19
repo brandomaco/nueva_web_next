@@ -1,7 +1,7 @@
 import { Reveal } from "./Reveal";
 import LeadForm from "./LeadForm";
 import Email from "./Email";
-import { SITE, whatsappLink } from "@/lib/site";
+import { SITE, whatsappLink, WHATSAPP_MENSAJE } from "@/lib/site";
 import type { Audience } from "@/lib/content";
 
 export default function LeadSection({
@@ -36,7 +36,7 @@ export default function LeadSection({
           </ol>
           <div className="mt-5 flex flex-wrap gap-3 empty:hidden md:mt-10">
             {SITE.whatsapp && (
-              <a href={whatsappLink(enroll ? "Hola, quiero inscribirme en una certificación." : "Hola, quiero solicitar una propuesta.")} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              <a href={whatsappLink(enroll ? `${WHATSAPP_MENSAJE}la certificación ` : WHATSAPP_MENSAJE)} target="_blank" rel="noopener noreferrer" className="btn-ghost">
                 Escribir por WhatsApp
               </a>
             )}
