@@ -34,7 +34,7 @@ export default function Footer() {
             <p className={heading}>Contacto</p>
             <ul className="mt-4 text-sm text-white/70">
               <li><a href={`mailto:${SITE.email}`} className={link}><Email /></a></li>
-              {SITE.whatsapp && <li><a href={whatsappLink("Hola, quiero solicitar una propuesta.")} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp +51 971 379 975</a></li>}
+              {SITE.whatsapp && <li><a href={whatsappLink("Hola, quiero solicitar una propuesta.")} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp +51 944 335 240</a></li>}
               <li><a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a></li>
               <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a></li>
             </ul>
