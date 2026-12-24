@@ -46,7 +46,9 @@ p{text-wrap:pretty}
 
 /* Cabecera */
 .top{position:fixed;inset:0 0 auto;z-index:50;height:72px;padding:0 var(--px);display:flex;align-items:center;gap:32px;color:#fff;--fo:var(--c);transition:background-color 200ms ease,color 200ms ease}
-.top-logo{margin-right:auto;flex:none}.top .logo-k{display:none}
+.top-logo{margin-right:auto;flex:none;display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none;transition:transform 160ms var(--out)}.top-logo:active{transform:scale(.97)}
+.top-v{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;line-height:1.2}.top-v svg{transition:transform 160ms var(--out)}
+@media (hover:hover) and (pointer:fine){.top-logo:hover .top-v svg{transform:translateX(-3px)}}.top .logo-k{display:none}
 .top nav{display:flex;gap:28px;font-size:15px;font-weight:500;white-space:nowrap}@media (max-width:1280px){.top nav{gap:20px}.top nav a[href="#practica"]{display:none}}.top nav a{text-decoration:none;padding:10px 0}
 .top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .top.solid{background:#fff;color:var(--ink);--fo:var(--p)}.top.solid .logo-k{display:block}.top.solid .logo-w{display:none}.top.solid .btn-s{background:var(--p);color:#fff}

@@ -1,5 +1,3 @@
-import XMark from "./XMark";
-import InquiryLink from "./InquiryLink";
 import { Reveal } from "./Reveal";
 import CicloSteps from "./CicloSteps";
 
@@ -13,16 +11,6 @@ export default function CicloNext() {
         </Reveal>
 
         <CicloSteps />
-
-        <Reveal className="mt-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <p className="flex items-center gap-4 text-base text-white/75">
-            <XMark className="h-7 w-7 flex-shrink-0 text-mint" />
-            Al cerrar la T empieza una nueva N: siempre hay un next.
-          </p>
-          <InquiryLink prefill={{ audience: "empresa", message: "Quiero conocer cómo aplicar el Ciclo NEXT en mi organización." }} className="btn-light">
-            Aplicarlo en mi organización
-          </InquiryLink>
-        </Reveal>
       </div>
     </section>
   );

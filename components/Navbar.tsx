@@ -15,6 +15,9 @@ const LINKS = [
   { href: "/cursos", label: "Certificaciones" },
 ];
 
+// La página del libro es HTML propio: se abre con <a>, no con <Link>
+const BOOK = { href: "/ascendido-sin-manual", label: "Libro" };
+
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -78,6 +81,12 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={BOOK.href}
+            className="relative py-2 text-sm font-medium text-ink/70 transition-colors duration-150 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-indigo after:transition-transform after:duration-200 after:ease-out-strong hover:text-ink hover:after:scale-x-100"
+          >
+            {BOOK.label}
+          </a>
         </nav>
 
         <a href={proposalHref} className="btn-primary hidden whitespace-nowrap lg:inline-flex">
@@ -126,6 +135,9 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <a href={BOOK.href} onClick={() => setOpen(false)} className="border-b border-ink/10 py-4 text-lg font-medium text-ink">
+                {BOOK.label}
+              </a>
               <a href={proposalHref} onClick={() => setOpen(false)} className="btn-primary mt-6 justify-center">
                 Contáctanos
               </a>

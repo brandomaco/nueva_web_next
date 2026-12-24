@@ -5,8 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "./Reveal";
+import XProgress from "./XProgress";
 import { COURSES, INTERESTS, isPast, PILLARS, TRAINER } from "@/lib/content";
 import { prefillContact } from "@/lib/prefill";
+import { track } from "@/lib/track";
 
 // El reto se pregunta en palabras de quien responde; cada uno lleva a un frente y a una certificación
 const CHALLENGES = [
@@ -78,6 +80,8 @@ export default function Diagnostic() {
 
   // Ignora clics en la pregunta que se está retirando
   function pick(question: number, option: number) {
+    if (!interacted.current) track("diagnostico", "inicio");
+    if (question === TOTAL - 1) track("diagnostico", "fin");
     interacted.current = true;
     setAnswers((prev) => (prev.length === question ? [...prev, option] : prev));
   }
@@ -89,6 +93,7 @@ export default function Diagnostic() {
 
   function talk() {
     if (!pillar) return;
+    track("diagnostico", "contacto");
     const route = course ? `${course.title}${mentoring ? " + Mentorías Individuales" : ""}` : formats.join(" + ");
     prefillContact({
       audience: who,
@@ -134,14 +139,12 @@ export default function Diagnostic() {
         </Reveal>
 
         <div data-panel className="scroll-mt-24 rounded-2xl bg-paper p-5 md:p-10 lg:col-span-8">
-          <div aria-hidden="true" className="flex gap-2">
-            {SHORT.map((short, i) => (
-              <span key={short} className={`h-1.5 flex-1 rounded-full transition-colors duration-200 ${i < step ? "bg-indigo" : "bg-ink/10"}`} />
-            ))}
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">
+              {done ? "Tu ruta sugerida" : `Pregunta ${step + 1} de ${TOTAL}`}
+            </p>
+            <XProgress value={step / TOTAL} right="#5E17EB" className="h-9 w-auto flex-shrink-0 text-ink md:h-11" />
           </div>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">
-            {done ? "Tu ruta sugerida" : `Pregunta ${step + 1} de ${TOTAL}`}
-          </p>
 
           <div className="mt-5 md:min-h-[300px]">
             <AnimatePresence mode="wait" initial={false}>

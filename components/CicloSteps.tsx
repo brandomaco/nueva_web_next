@@ -2,7 +2,11 @@
 
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
+import InquiryLink from "./InquiryLink";
 import MobileMore from "./MobileMore";
+import { Reveal } from "./Reveal";
+import XMark from "./XMark";
+import { track } from "@/lib/track";
 
 // Método propio. Publicar solo si describe cómo se trabaja realmente.
 const STEPS = [
@@ -28,7 +32,16 @@ const STEPS = [
     ] },
 ];
 
-function Step({ step: s, index }: { step: (typeof STEPS)[number]; index: number }) {
+// Ejemplos ilustrativos de cómo se vería cada reto en el ciclo (N, E, X, T).
+const CASES = [
+  { label: "Entregar más rápido", steps: ["Acordamos qué es entregar valor y vemos cuánto trabajo está a medias.", "Tu equipo ordena su propio trabajo y ensaya un ciclo corto.", "Trabaja en ciclos cortos reales, con las prioridades a la vista.", "Comparamos cuánto trabajo se termina ahora y cuánto antes."] },
+  { label: "Llevar la estrategia a resultados", steps: ["Identificamos qué objetivo no avanza y qué áreas dependen de él.", "Tus líderes convierten ese objetivo en acciones con responsable.", "Las áreas le hacen seguimiento en sus reuniones de trabajo.", "Comparamos el avance con el del inicio y elegimos otro objetivo."] },
+  { label: "Liderar de otra forma", steps: ["Vemos qué decisiones siguen pasando por una sola persona.", "Tus líderes ensayan cómo delegar una tarea de su propio equipo.", "Cada líder delega esa tarea y la acompaña sin retomarla.", "Comparamos quién decide ahora y quién decidía antes."] },
+  { label: "Cambiar la cultura", steps: ["Escuchamos qué frena a las personas cuando quieren proponer.", "Tu equipo practica cómo opinar y cómo responder ante un error.", "Prueban un hábito nuevo en sus reuniones de siempre.", "Comparamos cuántas propuestas surgen ahora y cuántas antes."] },
+  { label: "Empezar con la IA", steps: ["Elegimos una tarea que hoy le quita tiempo a tu equipo.", "Practican instrucciones claras y revisan las respuestas.", "Usan la IA en esa tarea, con criterio y cuidando los datos.", "Comparamos el tiempo y la calidad con los del inicio."] },
+];
+
+function Step({ step: s, index, example, turn }: { step: (typeof STEPS)[number]; index: number; example: string; turn: number }) {
   const ref = useRef<HTMLLIElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduced = useReducedMotion();
@@ -46,11 +59,15 @@ function Step({ step: s, index }: { step: (typeof STEPS)[number]; index: number 
         style={delay}
         className={`relative grid h-full grid-cols-[2.75rem_1fr] content-start gap-x-3 overflow-hidden rounded-xl p-5 md:flex md:flex-col md:p-7 transition-[opacity,transform] duration-500 ease-out-strong md:[transition-delay:var(--delay)] ${x ? "bg-indigo" : "bg-white/[0.06]"} ${off ? "translate-y-2 opacity-25" : "opacity-100"}`}
       >
-        <span aria-hidden="true" style={delay} className={`absolute inset-x-0 top-0 h-1 origin-left bg-mint transition-transform duration-500 ease-out-strong md:[transition-delay:var(--delay)] ${off ? "scale-x-0" : "scale-x-100"}`} />
-        <span aria-hidden="true" className={`row-span-4 font-display text-4xl font-bold leading-none md:text-7xl ${x ? "text-mint" : "text-white"}`}>{s.letter}</span>
+        <span key={turn} aria-hidden="true" style={turn ? { animationDelay: `${index * 180}ms` } : delay} className={`${turn ? "ciclo-bar" : ""} absolute inset-x-0 top-0 h-1 origin-left bg-mint transition-transform duration-500 ease-out-strong md:[transition-delay:var(--delay)] ${off ? "scale-x-0" : "scale-x-100"}`} />
+        <span aria-hidden="true" className={`row-span-5 font-display text-4xl font-bold leading-none md:text-7xl ${x ? "text-mint" : "text-white"}`}>{s.letter}</span>
         <h3 className="font-display text-xl md:mt-6 font-semibold">{s.title}</h3>
         <p className="mt-1 text-sm font-semibold text-mint md:mt-2">{s.question}</p>
-        <p className="mt-3 hidden flex-1 text-sm leading-relaxed text-white/75 md:block">{s.text}</p>
+        <p className="mt-3 hidden text-sm leading-relaxed text-white/75 md:block">{s.text}</p>
+        <div className="col-start-2 mt-3 rounded-lg bg-white/10 p-3 md:mt-5 md:min-h-[8.5rem] md:p-4 xl:min-h-[10rem] min-[1400px]:min-h-[8.5rem]">
+          <p className="text-xs font-semibold text-mint">Por ejemplo</p>
+          <p key={turn} style={{ animationDelay: `${index * 180}ms` }} className={`mt-1 text-sm leading-snug text-white md:text-base md:leading-snug ${turn ? "enter" : ""}`}>{example}</p>
+        </div>
         <div className="col-start-2 mt-1 md:mt-6 md:border-t md:border-white/20 md:pt-4">
           <MobileMore label="Ver qué recibes" className="text-mint">
           <p className="mb-3 text-sm leading-relaxed text-white/80 md:hidden">{s.text}</p>
@@ -73,13 +90,52 @@ function Step({ step: s, index }: { step: (typeof STEPS)[number]; index: number 
   );
 }
 
-/** Los cuatro pasos se encienden en orden al llegar a la sección. */
+/** La persona elige su reto y los cuatro pasos se encienden en orden con ese caso. */
 export default function CicloSteps() {
+  const [{ now, turn }, setPick] = useState({ now: 0, turn: 0 });
+  const pick = (i: number) => {
+    if (i === now && turn) return;
+    if (!turn) track("ciclo_next", "inicio");
+    setPick({ now: i, turn: turn + 1 });
+  };
+
   return (
-    <ol className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {STEPS.map((s, i) => (
-        <Step key={s.letter} step={s} index={i} />
-      ))}
-    </ol>
+    <>
+      <div role="group" aria-labelledby="ciclo-reto" className="mt-8">
+        <p id="ciclo-reto" className="text-base font-medium text-white md:text-lg">Elige un reto y mira cómo lo trabajaríamos:</p>
+        <div className="mt-4 flex flex-wrap gap-2 md:gap-3">
+          {CASES.map((c, i) => (
+            <button
+              key={c.label}
+              type="button"
+              aria-pressed={now === i}
+              onClick={() => pick(i)}
+              className="min-h-[44px] rounded-full border border-white/30 px-4 text-sm font-semibold text-white transition-[background-color,border-color,color,transform] duration-150 ease-out-strong hover:border-white active:scale-[0.97] aria-pressed:border-mint aria-pressed:bg-mint aria-pressed:text-ink md:px-5"
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ol className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 xl:grid-cols-4">
+        {STEPS.map((s, i) => (
+          <Step key={s.letter} step={s} index={i} example={CASES[now].steps[i]} turn={turn} />
+        ))}
+      </ol>
+      <p className="sr-only" aria-live="polite">{turn ? `Ejemplo: ${CASES[now].label}. ${CASES[now].steps.join(" ")}` : ""}</p>
+
+      <Reveal className="mt-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <p className="flex items-center gap-4 text-base text-white/75">
+          <XMark key={turn} animate className="h-7 w-7 flex-shrink-0 text-mint" />
+          Al cerrar la T empieza una nueva N: siempre hay un next.
+        </p>
+        <span onClick={() => track("ciclo_next", "contacto")}>
+          <InquiryLink prefill={{ audience: "empresa", message: turn ? `Quiero aplicar el Ciclo NEXT en mi organización.\n\nReto: ${CASES[now].label}` : "Quiero conocer cómo aplicar el Ciclo NEXT en mi organización." }} className="btn-light">
+            Aplicarlo en mi organización
+          </InquiryLink>
+        </span>
+      </Reveal>
+    </>
   );
 }

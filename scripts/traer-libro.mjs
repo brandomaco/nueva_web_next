@@ -12,6 +12,7 @@ const sinUso = new Set(["escritorio.webp", "lider-equipo.webp", "lider-conversa.
 
 const enlaces = (t) =>
   t
+    .replaceAll(`href="${sitio}/`, 'href="/')
     .replaceAll('href="./"', `href="${ruta}"`)
     .replaceAll('href="./#', `href="${ruta}#`)
     .replaceAll('href="taller.html', `href="${ruta}/taller`)

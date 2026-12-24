@@ -1,7 +1,9 @@
+import BookBand from "@/components/BookBand";
 import Hero from "@/components/Hero";
 import Clients from "@/components/Clients";
 import Paths from "@/components/Paths";
 import Diagnostic from "@/components/Diagnostic";
+import Book from "@/components/Book";
 import Approach from "@/components/Approach";
 import Proof from "@/components/Proof";
 import Courses from "@/components/Courses";
@@ -16,10 +18,12 @@ export const revalidate = 86400;
 export default function Home() {
   return (
     <>
+      <BookBand />
       <Hero />
       <Clients />
       <Diagnostic />
       <Paths />
+      <Book />
       <Approach />
       <Proof />
       <Partners />

@@ -100,6 +100,23 @@ body {
   }
 }
 
+/* Ciclo NEXT: la barra de cada paso se llena al elegir un reto */
+@keyframes ciclo-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.ciclo-bar {
+  animation: ciclo-bar 500ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ciclo-bar {
+    animation: none;
+  }
+}
+
 /* Las dos flechas de la X se encuentran */
 @keyframes advance {
   from {

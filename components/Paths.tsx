@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RevealItem, RevealStagger } from "./Reveal";
+import { Reveal, RevealItem, RevealStagger } from "./Reveal";
 
 const PATHS = [
   {
@@ -22,8 +22,13 @@ const PATHS = [
 
 export default function Paths() {
   return (
-    <section aria-label="Elige tu camino" className="bg-white pb-12 pt-4 md:pb-20 md:pt-6">
-      <RevealStagger className="container-lab grid gap-3 md:grid-cols-2 md:gap-6">
+    <section id="soluciones" aria-labelledby="soluciones-titulo" className="scroll-mt-20 bg-white py-12 md:py-20">
+      <div className="container-lab">
+      <Reveal>
+        <span className="section-label">Nuestras soluciones</span>
+        <h2 id="soluciones-titulo" className="mt-5 max-w-2xl text-balance font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">Soluciones para tu empresa y para tu carrera.</h2>
+      </Reveal>
+      <RevealStagger className="mt-8 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-6">
         {PATHS.map((p) => (
           <RevealItem key={p.href} className="h-full">
             <Link
@@ -31,7 +36,7 @@ export default function Paths() {
               className={`card-hover group flex h-full flex-col rounded-2xl border p-5 md:p-10 ${p.dark ? "border-ink bg-ink text-white" : "border-ink/10 bg-white text-ink hover:border-indigo"}`}
             >
               <span className={`text-xs font-semibold uppercase tracking-[0.2em] ${p.dark ? "text-mint" : "text-indigo"}`}>{p.tag}</span>
-              <h2 className="mt-3 text-balance font-display text-xl md:mt-5 font-semibold md:text-3xl leading-tight">{p.title}</h2>
+              <h3 className="mt-3 text-balance font-display text-xl md:mt-5 font-semibold md:text-3xl leading-tight">{p.title}</h3>
               <ul className={`mt-4 flex flex-col gap-2 text-sm md:mt-8 md:gap-3 md:text-base ${p.dark ? "text-white/75" : "text-ink/70"}`}>
                 {p.points.map((t) => (
                   <li key={t} className="flex items-start gap-3">
@@ -48,6 +53,7 @@ export default function Paths() {
           </RevealItem>
         ))}
       </RevealStagger>
+      </div>
     </section>
   );
 }

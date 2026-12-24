@@ -11,7 +11,7 @@ const STATS = [
 
 export default function Hero() {
   return (
-    <section id="top" className="bg-white pb-8 pt-24 md:pb-10 md:pt-32">
+    <section id="top" className="bg-white pb-8 pt-10 md:pb-10 md:pt-16">
       <div className="container-lab grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
           <p className="enter text-xs font-bold uppercase tracking-[0.22em] text-indigo">Practica el cambio</p>

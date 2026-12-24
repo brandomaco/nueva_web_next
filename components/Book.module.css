@@ -1,0 +1,277 @@
+/* El libro en 3D. --w es el ancho de una página. */
+.section {
+  background: radial-gradient(60% 70% at 78% 68%, #5e17eb 0%, rgba(94, 23, 235, 0) 70%), radial-gradient(45% 50% at 8% 0%, #3a0fa0 0%, rgba(58, 15, 160, 0) 75%), #1a0a4f;
+}
+
+.strike {
+  position: absolute;
+  left: -4%;
+  top: 0.54em;
+  width: 108%;
+  height: 0.1em;
+  border-radius: 1em;
+  background: #00ffd9;
+  rotate: -3.5deg;
+  clip-path: inset(0 100% 0 0 round 1em);
+  transition: clip-path 700ms cubic-bezier(0.77, 0, 0.175, 1) 450ms;
+}
+
+.on .strike {
+  clip-path: inset(0 0 0 0 round 1em);
+}
+
+/* El sello cae después de tachar "manual" */
+.seal {
+  opacity: 0;
+  transform: translateY(-50%) rotate(-24deg) scale(1.5);
+  transition: transform 420ms var(--ease-out) 1150ms, opacity 160ms ease 1150ms;
+}
+
+.on .seal {
+  opacity: 1;
+  transform: translateY(-50%) rotate(10deg);
+}
+
+.stage {
+  --w: min(312px, 80vw);
+  --t: 22px;
+  height: calc(var(--w) * 0.75 + 60px);
+  perspective: 1600px;
+  display: grid;
+  place-items: center;
+}
+
+.tilt,
+.book {
+  transform-style: preserve-3d;
+}
+
+.book {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 4 / 3;
+  transform: rotateX(10deg) rotateY(-26deg) rotateZ(3deg);
+  transition: transform 900ms var(--ease-out);
+}
+
+.open .book {
+  transform: rotateX(8deg);
+}
+
+.back,
+.edgeR,
+.edgeB,
+.page,
+.cover,
+.leaf,
+.face {
+  position: absolute;
+  inset: 0;
+}
+
+.back {
+  background: #3a0fa0;
+  border-radius: 4px;
+  transform: translateZ(calc(var(--t) * -1));
+  box-shadow: 0 50px 70px 10px rgba(5, 2, 20, 0.6);
+}
+
+.edgeR {
+  left: auto;
+  right: calc(var(--t) / -2);
+  width: var(--t);
+  transform: translateZ(calc(var(--t) / -2)) rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #fff 0 1px, #cfc6ea 1px 2.5px);
+}
+
+.edgeB {
+  top: auto;
+  bottom: calc(var(--t) / -2);
+  height: var(--t);
+  transform: translateZ(calc(var(--t) / -2)) rotateX(-90deg);
+  background: repeating-linear-gradient(#fff 0 1px, #cfc6ea 1px 2.5px);
+}
+
+.page {
+  background: linear-gradient(90deg, #04b89e 0, #00ffd9 8%);
+  border-radius: 0 4px 4px 0;
+}
+
+.cover,
+.leaf {
+  transform-origin: left;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.cover {
+  transform: translateZ(1px);
+  transition: transform 1000ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.open .cover {
+  transform: translateZ(1px) rotateY(-180deg);
+}
+
+/* Se atenúan las caras y no la hoja: con opacidad en la hoja se pierde el 3D */
+.cover .face {
+  transition: opacity 200ms ease 550ms;
+}
+
+.open .cover .face {
+  opacity: 0;
+}
+
+.leaf {
+  transform: translateZ(2px) rotateY(-180deg);
+  animation: turn 800ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.leaf .face {
+  opacity: 0;
+  animation: fade 800ms linear;
+}
+
+@keyframes turn {
+  from {
+    transform: translateZ(2px) rotateY(0);
+  }
+}
+
+@keyframes fade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+}
+
+.page {
+  overflow: hidden;
+}
+
+.face {
+  overflow: hidden;
+  border-radius: 4px;
+  backface-visibility: hidden;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverFront {
+  outline: 1px solid rgba(255, 255, 255, 0.25);
+  outline-offset: -1px;
+}
+
+.inner {
+  transform: rotateY(180deg);
+  background: linear-gradient(270deg, #000 0, #0b0e1a 10%);
+}
+
+/* Franja del inicio */
+.band {
+  background: radial-gradient(50% 140% at 88% 70%, #5e17eb 0%, rgba(94, 23, 235, 0) 75%), radial-gradient(40% 120% at 0% 20%, #3a0fa0 0%, rgba(58, 15, 160, 0) 80%), #1a0a4f;
+}
+
+.said {
+  animation: said 300ms var(--ease-out) both;
+}
+
+@keyframes said {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* El libro y los mensajes que le caen encima */
+.pile {
+  --w: 262px;
+  --t: 18px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--w) * 0.75 + 44px);
+}
+
+@media (min-width: 768px) {
+  .pile {
+    --w: clamp(320px, 34vw, 480px);
+    --t: 26px;
+    height: calc(var(--w) * 0.75 + 70px);
+  }
+}
+
+.mini {
+  width: var(--w);
+  perspective: 1800px;
+}
+
+/* Al quedar libre, el libro se pone de frente */
+.miniFree .book {
+  transform: rotateX(4deg) rotateY(-8deg) scale(1.06);
+}
+
+.note {
+  position: absolute;
+  max-width: min(15.5rem, 56%);
+  border-radius: 14px;
+  background: #fff;
+  color: #0b0e1a;
+  padding: 7px 13px 9px;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: 0 10px 24px rgba(5, 2, 20, 0.45);
+  cursor: grab;
+  user-select: none;
+}
+
+.note:active {
+  cursor: grabbing;
+}
+
+@media (min-width: 1024px) {
+  .note {
+    font-size: 1rem;
+    padding: 10px 16px 12px;
+  }
+}
+
+/* Con espacio, el libro abierto muestra sus dos páginas */
+@media (min-width: 1280px) {
+  .stage {
+    --w: clamp(330px, 25.5vw, 372px);
+    height: calc(var(--w) * 0.75 + 130px);
+  }
+
+  .open .book {
+    transform: translateX(50%) rotateX(10deg);
+  }
+
+  .open .cover .face,
+  .leaf .face {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strike,
+  .seal,
+  .book,
+  .cover,
+  .cover .face {
+    transition: none;
+  }
+
+  .said,
+  .leaf,
+  .leaf .face {
+    animation: none;
+  }
+}

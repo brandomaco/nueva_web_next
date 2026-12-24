@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal, RevealItem, RevealStagger } from "./Reveal";
+import CourseExplorer from "./CourseExplorer";
 import UpcomingCertifications from "./UpcomingCertifications";
 import XMark from "./XMark";
 import { COURSES, isPast, type Course } from "@/lib/content";
@@ -42,9 +43,13 @@ export default function Courses({ limit, page = false }: { limit?: number; page?
         </Reveal>
 
         {page ? (
-          <RevealStagger className="mt-8 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-            {list.map((c) => (
-              <RevealItem key={c.slug} className="h-full">
+          <CourseExplorer
+            items={list.map((c) => ({
+              slug: c.slug,
+              title: c.title,
+              dates: c.dates,
+              past: isPast(c),
+              card: (
                 <Link href={`/cursos/${c.slug}`} className="card-hover group grid h-full grid-cols-[4.5rem_1fr] content-center items-center gap-x-4 rounded-xl border border-ink/10 bg-paper p-4 hover:border-indigo md:flex md:flex-col md:items-stretch md:p-8">
                   <div className="row-span-3 md:flex md:h-24 md:items-start md:justify-between md:gap-3">
                     <span className="hidden whitespace-nowrap rounded-full border border-ink/15 px-3 py-1 text-xs uppercase tracking-[0.06em] text-ink/70 md:inline">{c.modality}</span>
@@ -58,9 +63,9 @@ export default function Courses({ limit, page = false }: { limit?: number; page?
                     <span aria-hidden="true" className="transition-transform duration-150 ease-out-strong group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
-              </RevealItem>
-            ))}
-          </RevealStagger>
+              ),
+            }))}
+          />
         ) : (
           <RevealStagger className="mt-8 grid gap-3 lg:grid-cols-3">
             {list.map((c) => (

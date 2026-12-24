@@ -5,6 +5,7 @@ import ServiceList from "@/components/ServiceList";
 import Faq from "@/components/Faq";
 import { PHOTOS } from "@/lib/photos";
 import Why from "@/components/Why";
+import Rehearsal from "@/components/Rehearsal";
 import LeadSection from "@/components/LeadSection";
 import { PROFESSIONAL_FAQ, PROFESSIONAL_SERVICES } from "@/lib/content";
 
@@ -29,6 +30,7 @@ export default function Profesionales() {
         <a href="#contacto" className="btn-outline-light justify-center">Contáctanos</a>
       </PageHero>
       <Why />
+      <Rehearsal />
       <ServiceList label="Formas de aprender" title="Elige cómo quieres avanzar." services={PROFESSIONAL_SERVICES} audience="profesional" />
       <Faq items={PROFESSIONAL_FAQ} />
       <LeadSection audience="profesional" title="Dinos qué quieres aprender." />

@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import LeadSection from "@/components/LeadSection";
 import InquiryLink from "@/components/InquiryLink";
 import { Reveal } from "@/components/Reveal";
+import Delegation from "@/components/Delegation";
 import TrainerCredit from "@/components/TrainerCredit";
 import { COURSES, isPast } from "@/lib/content";
 
@@ -81,6 +82,8 @@ export default async function CoursePage({ params }: Props) {
           </aside>
         </div>
       </section>
+
+      {course.slug === "management-3-0-foundation" && <Delegation interest={course.title} />}
 
       <LeadSection enroll audience="profesional" interest={course.title} title={`Solicita tu lugar en ${course.title}.`} />
     </>
