@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "./Reveal";
 import MobileMore from "./MobileMore";
 
-// Basado en los criterios de la credencial CPLS (Credly) y en la web anterior
+// Basado en la credencial de partner de Certiprof y en la web anterior
 const ALLIANCE = [
   ["Contenido oficial", "Material oficial de Certiprof y de Management 3.0, enriquecido con práctica."],
   ["Certificación internacional", "Con Certiprof rindes un examen en línea; con Management 3.0 te certificas participando en la formación."],
@@ -42,21 +42,21 @@ export default function Partners() {
           <Reveal delay={0.1} className="flex flex-col justify-between rounded-xl p-5 md:p-10 border border-indigo/30 bg-indigo/5">
             <div>
               <div className="mb-4 flex h-24 items-center justify-between gap-4 md:mb-6 md:h-32">
-                <Image src="/images/partners/certiprof.png" alt="Logo de Certiprof" width={480} height={91} className="h-9 w-auto md:h-11" />
+                <Image src="/images/partners/certiprof.png" alt="Logo de Certiprof" width={480} height={91} className="h-auto w-full min-w-0 max-w-[190px] shrink lg:max-w-[232px]" />
                 <a
-                  href="https://www.credly.com/badges/778b7475-a07b-4ae7-89cd-988344082112"
+                  href="https://badgeclaimed.com/app/badges/dd4fa502-aa62-4104-8271-73f880bbe039"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-shrink-0 rounded-lg transition-transform duration-150 ease-out-strong hover:-translate-y-0.5 active:scale-95"
                 >
-                  <Image src="/images/partners/certiprof-cpls.png" alt="Insignia Certiprof Certified Partner for Learning Solutions 2026. Verificar en Credly (se abre en otra pestaña)" width={340} height={340} className="h-24 w-auto md:h-32" />
+                  <Image src="/images/partners/certiprof-atp.webp" alt="Insignia Certiprof Authorized Training Partner (ATP) 2026-2027. Verificar la credencial (se abre en otra pestaña)" width={449} height={512} className="h-24 w-auto lg:h-32" />
                 </a>
               </div>
               <h3 className="font-display text-2xl font-semibold text-ink md:text-[1.75rem]">Certiprof</h3>
               <MobileMore label="Más sobre nuestra alianza">
                 <p className="mt-4 text-sm leading-relaxed text-ink/70">
-                  Somos partner oficial de Certiprof desde 2019 y contamos con su credencial Certified Partner for
-                  Learning Solutions (CPLS) 2026, para organizaciones comprometidas con una formación de calidad.
+                  Somos partner oficial de Certiprof desde 2019 y contamos con su credencial Authorized Training
+                  Partner (ATP) 2026-2027.
                   Certiprof es una certificadora internacional que ha transformado las carreras de más de un millón de
                   profesionales, con más de 15 certificaciones en liderazgo, agilidad e innovación.
                 </p>

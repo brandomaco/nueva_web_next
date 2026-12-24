@@ -259,7 +259,7 @@ export default function LeadForm({ audience: initial = "empresa", interest = "",
 
       <input name="website" value={form.website} onChange={update} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0" />
 
-      <label className="mt-6 flex min-h-[44px] items-start gap-3 text-sm leading-relaxed text-ink/70">
+      <label className="mt-6 flex items-start gap-3 py-2.5 text-sm leading-relaxed text-ink/70">
         <input
           type="checkbox"
           name="accepted"
@@ -268,12 +268,12 @@ export default function LeadForm({ audience: initial = "empresa", interest = "",
             setAccepted(e.target.checked);
             setErrors((x) => ({ ...x, accepted: "" }));
           }}
-          className="mt-1 h-5 w-5 flex-shrink-0 accent-indigo"
+          className="mt-px h-5 w-5 flex-shrink-0 accent-indigo"
           {...invalid("accepted")}
         />
         <span>
           Autorizo a {SITE.name} a contactarme sobre mi solicitud, según la{" "}
-          <Link href="/privacidad" className="inline-block py-2.5 underline decoration-mint decoration-2 underline-offset-4">política de privacidad</Link>.
+          <Link href="/privacidad" className="py-2.5 underline decoration-mint decoration-2 underline-offset-4">política de privacidad</Link>.
         </span>
       </label>
       {errorText("accepted")}

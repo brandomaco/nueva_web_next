@@ -72,7 +72,7 @@ export default function BookBand() {
             <p className="flex items-center gap-x-3">
               <span className="rounded-full bg-mint px-3 py-1 text-sm font-bold leading-tight text-ink lg:text-base">Nuevo libro</span>
               <span className="text-base text-white lg:text-lg">
-                de <strong className="font-semibold">Brando Maco</strong>
+                de <a href="/ascendido-sin-manual#autor" aria-label="Brando Maco, conoce al autor" className="relative inline-block font-semibold underline decoration-mint decoration-2 underline-offset-4 transition-colors duration-150 after:absolute after:-inset-x-2 after:-inset-y-3 hover:text-mint">Brando Maco</a>
               </span>
             </p>
             <p className="mt-3 text-balance font-display text-[2.2rem] font-bold leading-[1.05] tracking-tightest md:text-[2.7rem] lg:text-[3.4rem] xl:text-[4rem]">¿Todo depende de ti?</p>

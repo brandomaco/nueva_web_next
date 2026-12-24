@@ -129,4 +129,9 @@
 .sal-f{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%;border-radius:24px;margin-bottom:20px}
 @media (min-width:900px){.sal-f{aspect-ratio:21/9}}
 @media (max-width:1199px){.tl-d{grid-template-columns:1fr 1fr}.tl-d>:first-child{grid-column:1/-1}}
-.tl-b dt{width:max-content;margin:-5px 0 0 -4px;padding:6px 16px;border-radius:99px;background:var(--y);color:var(--ink);font-size:clamp(20px,1.6vw,28px);letter-spacing:-.03em;white-space:nowrap}
+.tl-b dt{width:max-content;margin:-5px 0 0 -4px;color:var(--ink);font-size:clamp(20px,1.6vw,28px);letter-spacing:-.03em;white-space:nowrap}
+.tl-b a{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 16px;border-radius:99px;background:var(--y);color:inherit;text-decoration:none;transition:transform 160ms var(--out),background-color 160ms ease}.tl-b a:active{transform:scale(.97)}.tl-b svg{flex:none;transition:transform 160ms var(--out)}
+@media (hover:hover) and (pointer:fine){.tl-b a:hover{background:#fff}.tl-b a:hover svg{transform:translateX(3px)}}
+/* En la portada, WhatsApp va en contorno: el turquesa y el blanco son de los mensajes */
+.tl-hero a.btn.btn-wa{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media (hover:hover) and (pointer:fine){.tl-hero a.btn.btn-wa:hover{background:#fff;color:var(--p)}}
