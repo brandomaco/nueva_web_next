@@ -25,3 +25,8 @@ Las variables están explicadas en `.env.example`. Al cambiarlas hay que volver 
 ## Opcional
 - Casos de éxito reales: lista `CASES` en `lib/content.ts`. La sección aparece sola en Para empresas.
 - Si el nuevo sitio reemplaza al actual, redirigir las direcciones antiguas para no perder posiciones en Google.
+
+## Página del libro Ascendido sin manual
+Vive en `/ascendido-sin-manual`, con `/taller` y `/terminos`. Se edita en su propia carpeta y se trae aquí con `node scripts/traer-libro.mjs`; no edites `libro/` ni `public/ascendido-sin-manual/` a mano.
+Los formularios usan la misma `LEAD_WEBHOOK_URL`. Este repositorio es público: no subas los PDF completos del libro ni de los bonos.
+El enlace de pago, el precio y la fecha de la oferta están en `js/config.js` del libro.
