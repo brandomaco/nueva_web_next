@@ -1,5 +1,6 @@
 import './menu.js';
 import './ver.js';
+import './cifras.js';
 import './sello.js';
 import './hero.js';
 import './books.js';
