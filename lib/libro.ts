@@ -1,9 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+/** El mismo contador de visitas de app/layout.tsx: estas páginas no pasan por allí. */
+const CONTADOR = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4cedd2e51aa94c6392b5ef8dd16257a1"}'></script>`;
+
 /** Página del libro: HTML propio, sin el menú ni el pie de esta web. Se lee una sola vez, al compilar. */
 export async function paginaLibro(archivo: "index" | "taller" | "terminos") {
-  const html = await readFile(join(process.cwd(), "libro", `${archivo}.html`), "utf8");
+  let html = await readFile(join(process.cwd(), "libro", `${archivo}.html`), "utf8");
+  if (process.env.NODE_ENV === "production") html = html.replace("</body>", `${CONTADOR}\n</body>`);
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
