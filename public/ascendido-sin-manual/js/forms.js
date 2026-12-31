@@ -90,7 +90,7 @@ function show(i) {
   co.scrollTop = 0; $('#co-t').focus({ preventScroll: true });
 }
 function shut() { co.classList.remove('in'); setTimeout(() => co.close(), 220); }
-$('[data-buy]').onclick = () => { if (config.checkoutUrl) { location.href = config.checkoutUrl; return; } show(0); co.showModal(); requestAnimationFrame(() => co.classList.add('in')); };
+$('[data-buy]').onclick = () => { const url = oferta ? config.checkoutUrl : config.checkoutUrlNormal; if (url) { location.href = url; return; } show(0); co.showModal(); requestAnimationFrame(() => co.classList.add('in')); };
 $('[data-co-x]').onclick = shut;
 co.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
 co.addEventListener('pointerdown', (e) => { if (e.target === co) shut(); });
